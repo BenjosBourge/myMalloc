@@ -6,13 +6,21 @@
 #include <stdlib.h>
 
 #include "myMalloc/myMalloc.h"
+#include "myMalloc/myValgrind.h"
 
 int main()
 {
-    printf("Hello World!\n");
+    randomize_memory();
 
-    my_malloc(10);
-    my_malloc(10);
+    myValgrind_print_memory_blocks();
+
+    int *tmp = my_malloc(10);
+
+    myValgrind_print_memory_blocks();
+
+    my_free(tmp);
+
+    myValgrind_print_memory_blocks();
 
     return 0;
 }
