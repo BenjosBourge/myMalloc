@@ -1,0 +1,1 @@
+The size of the memory is 32768, for it can be stored on 2 bytes along with a bit for taken/free.
